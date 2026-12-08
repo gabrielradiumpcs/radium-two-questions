@@ -42,7 +42,7 @@
       return '<button class="ans" type="button" data-k="' + gr.k + '" data-v="' + o.v + '" aria-pressed="false"><span>' + esc(o.label.replace('Windows 11 ', '')) + '</span>' + (o.add ? '<small>+' + T.fmt(o.add) + '</small>' : '') + '</button>';
     }).join('') + '</div></div>';
   }).join('') + '</div>';
-  if (fits) h += '<p class="fits">' + T.icon('check') + '<span>Fits your answers: ' + esc(fits) + '</span></p>';
+  if (fits) h += '<p class="fits">' + T.icon('check') + '<span>Fits your answers</span></p>';
   h += '<div class="keep"><button class="tl" type="button" id="save" aria-pressed="false">' + T.icon('heart') + '<span>Save</span></button>' +
     '<button class="tl" type="button" id="mail" aria-expanded="false" aria-controls="mailf">' + T.icon('mail') + '<span>Email me this ' + (pc ? 'PC' : 'item') + '</span></button></div>' +
     '<form class="mailf" id="mailf" hidden novalidate><label for="em">Your email</label><input id="em" type="email" autocomplete="email" required><button class="btn" type="submit">Send</button><p class="done" role="status"></p></form></div>';

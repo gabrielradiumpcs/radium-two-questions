@@ -18,7 +18,7 @@
   function plural(n) { return n + (n === 1 ? ' PC' : ' PCs'); }
 
   function render() {
-    $$('#qp [data-q]').forEach(function (b) { var k = b.getAttribute('data-q'); b.setAttribute('aria-pressed', k === 'for' ? String(b.getAttribute('data-v') === 'game') : String(st[k] === b.getAttribute('data-v'))); });
+    $$('#qp [data-q]').forEach(function (b) { b.setAttribute('aria-pressed', String(st[b.getAttribute('data-q')] === b.getAttribute('data-v'))); });
     var m = match(st), B = T.opt(T.BUDGET, st.budget);
     var sum = ['Gaming', B ? B.show : 'any budget'];
     if (st.screen) sum.push(st.screen === '4k' ? '4K' : st.screen + 'p');
@@ -46,12 +46,6 @@
   $('#qp').addEventListener('click', function (e) {
     var b = e.target.closest('[data-q]'); if (!b) return;
     var k = b.getAttribute('data-q'), v = b.getAttribute('data-v');
-    if (k === 'for') {
-      if (v === 'game') return;
-      T.setAnswers({ for: v, budget: st.budget });
-      location.href = 'workstations.html?use=' + (v === 'work' ? 'office' : T.CREATE.join(',')) + (st.budget ? '&budget=' + st.budget : '');
-      return;
-    }
     st[k] = st[k] === v ? null : v;
     if (k === 'budget') T.setAnswers({ for: 'game', budget: st.budget });
     render();

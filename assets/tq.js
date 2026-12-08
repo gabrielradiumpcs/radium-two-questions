@@ -125,7 +125,7 @@
     var g = p.type === 'g', sh = T.ship(p);
     return '<a class="card' + (g ? ' gcard' : '') + '" href="' + T.url(p) + (o.q || '') + '"><span class="well">' + T.img(p, 400, { alt: '' }) + '</span><span class="info">' +
       '<span class="nm">' + esc(g ? p.short : p.name) + '</span>' +
-      (g ? '<span class="gp">' + esc(p.spec) + '</span>' : '<span class="lb">' + esc(T.label(p)) + '</span><span class="gp">' + esc(p.gpu) + '</span>') +
+      (g ? '<span class="gp">' + esc(p.spec) + '</span>' : '<span class="lb">' + esc(T.label(p)) + ', <span class="gp">' + esc(p.gpu) + '</span></span>') +
       '<span class="pr">' + T.fmt(p.price) + '</span><span class="dl">' + esc(sh.short) + '</span>' +
       (o.note ? '<span class="ov">' + esc(o.note) + '</span>' : '') + '</span></a>';
   };
@@ -299,9 +299,9 @@
   }
 
   /* ---------- saved list ---------- */
-  T.saved = function () { var s = T.get('rd-saved', []); return Array.isArray(s) ? s.filter(function (id) { return T.find(id); }) : []; };
+  T.saved = function () { var s = T.get('rd-saved-tq', []); return Array.isArray(s) ? s.filter(function (id) { return T.find(id); }) : []; };
   T.isSaved = function (id) { return T.saved().indexOf(id) > -1; };
-  T.toggleSave = function (id) { var s = T.saved(), i = s.indexOf(id); if (i > -1) s.splice(i, 1); else s.unshift(id); T.set('rd-saved', s); syncSaved(); return i < 0; };
+  T.toggleSave = function (id) { var s = T.saved(), i = s.indexOf(id); if (i > -1) s.splice(i, 1); else s.unshift(id); T.set('rd-saved-tq', s); syncSaved(); return i < 0; };
   function syncSaved() {
     var n = T.saved().length;
     $$('.cnt.sv').forEach(function (c) { c.textContent = n; c.hidden = !n; });
@@ -313,10 +313,10 @@
       : '<div class="cempty"><p>Nothing saved yet</p><a class="btn line" href="gaming-pcs.html">See gaming PCs</a></div>';
   }
 
-  /* ---------- cart (localStorage rd-cart) ---------- */
-  var cart = T.get('rd-cart', []);
+  /* ---------- cart (localStorage rd-cart-tq) ---------- */
+  var cart = T.get('rd-cart-tq', []);
   cart = (Array.isArray(cart) ? cart : []).filter(function (l) { return l && T.find(l.pid); });
-  function saveCart() { T.set('rd-cart', cart); T.renderCart(); }
+  function saveCart() { T.set('rd-cart-tq', cart); T.renderCart(); }
   T.cart = {
     add: function (pid, sel) {
       var k = JSON.stringify(sel || {}), l = cart.filter(function (x) { return x.pid === pid && JSON.stringify(x.sel || {}) === k; })[0];
@@ -341,7 +341,7 @@
       var p = T.find(l.pid), sh = T.ship(p), q = l.qty || 1;
       if (p.type !== 'g') pc = true;
       if (!latest || sh.date > latest.date) latest = sh;
-      return '<div class="cl"><a class="well" href="' + T.url(p) + '" tabindex="-1">' + T.img(p, 200, { alt: '' }) + '</a><div><h3><a href="' + T.url(p) + '">' + esc(p.short || p.name) + '</a></h3>' +
+      return '<div class="cl"><a class="well" href="' + T.url(p) + '" tabindex="-1" aria-hidden="true">' + T.img(p, 200, { alt: '' }) + '</a><div><h3><a href="' + T.url(p) + '">' + esc(p.short || p.name) + '</a></h3>' +
         '<p>' + esc(T.selText(p, l.sel)) + '</p><div class="lr"><span class="qty"><button type="button" data-qty="-1" data-line="' + l.id + '" aria-label="' + (q > 1 ? 'One fewer' : 'Remove') + ' ' + esc(p.short || p.name) + '">−</button><span aria-label="Quantity">' + q + '</span>' +
         '<button type="button" data-qty="1" data-line="' + l.id + '" aria-label="One more ' + esc(p.short || p.name) + '">+</button></span><span class="lp">' + T.fmt(T.price(p, l.sel) * q) + '</span></div></div></div>';
     }).join('');
@@ -349,7 +349,7 @@
     foot.hidden = false;
     foot.innerHTML = '<div class="sums">' + (pc ? '<div><span>Shipping</span><b>Free</b></div>' : '<div><span>Shipping cost shown before you pay</span></div>') +
       '<div><span>' + esc(latest.short) + '</span></div>' +
-      '<div class="tot"><span>Total</span><span>' + T.fmt(tot) + '</span></div><div class="gst"><span>Includes GST of ' + T.fmt(tot / 11) + '</span></div></div>' +
+      '<div class="tot"><span>Total</span><span>' + T.fmt(tot) + '</span></div></div>' +
       '<a class="btn buy wide" href="checkout.html">Checkout</a><a class="btn line wide" href="checkout.html?express=1">Express checkout</a>';
   };
 

@@ -3,12 +3,12 @@
    Answers are big buttons with a dot that fills with ink when chosen. Orange #FA7D00 only on Add to cart, Checkout and the cart count. */
 :root{
   --f:'Atkinson Hyperlegible Next',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --bg:#FBF9F4;--sf:#FFFFFF;--ink:#1B1A17;--ink2:#4D4A43;--edge:#C9C3B6;--line:#E5E0D5;--soft:#F1EDE4;
+  --bg:#FBF9F4;--sf:#FFFFFF;--ink:#1B1A17;--ink2:#4D4A43;--edge:#8E877A;--line:#E5E0D5;--soft:#F1EDE4;
   --well:#FFFFFF;--ok:#1C6A3C;--or:#FA7D00;--on-or:#1B1A17;--sel:#1B1A17;--on-sel:#FBF9F4;
   --r:12px;--gut:20px;color-scheme:light
 }
 [data-theme="dark"]{
-  --bg:#242321;--sf:#2E2D2A;--ink:#F3F0E8;--ink2:#CCC7BB;--edge:#5C5850;--line:#3C3A36;--soft:#34332F;
+  --bg:#242321;--sf:#2E2D2A;--ink:#F3F0E8;--ink2:#CCC7BB;--edge:#807B71;--line:#3C3A36;--soft:#34332F;
   --well:#F7F5F0;--ok:#8AD6A4;--sel:#F3F0E8;--on-sel:#1B1A17;color-scheme:dark
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -131,6 +131,7 @@ fieldset{border:0;padding:0;min-width:0}
 .nm{font:700 20px/1.25 var(--f)}
 .lb{font-size:17px;line-height:1.4}
 .gp{font-size:16px;line-height:1.4;color:var(--ink2)}
+.lb .gp{font-size:inherit;white-space:nowrap}
 .pr{margin-top:4px;font:700 21px/1.25 var(--f)}
 .dl{font-size:16px;line-height:1.4;color:var(--ok)}
 .ov{font-size:16px;line-height:1.4;color:var(--ink2);font-style:italic}
@@ -182,6 +183,7 @@ fieldset{border:0;padding:0;min-width:0}
 .trust h2{font:700 26px/1.2 var(--f)}
 .facts{display:grid;gap:12px;margin-top:16px}
 .facts li{display:flex;gap:12px;align-items:flex-start}
+.facts a{padding:8px 0;margin:-8px 0}
 .facts .ic{margin-top:2px}
 .stars{display:inline-flex;gap:2px;vertical-align:-3px}
 .stars svg{width:18px;height:18px;fill:currentColor;stroke:none}
@@ -199,7 +201,6 @@ fieldset{border:0;padding:0;min-width:0}
 .cgrid{padding:20px 0 8px}
 .qp .q+.q{margin-top:26px}
 .qp .qh{font-size:22px;margin-bottom:12px}
-.qp .opt-l{font-weight:400;color:var(--ink2)}
 .qp-foot{display:flex;align-items:center;gap:16px;margin-top:24px}
 .qp-foot .btn{flex:1}
 .empty{display:grid;gap:14px;justify-items:start;padding:8px 0 24px}
@@ -287,7 +288,6 @@ fieldset{border:0;padding:0;min-width:0}
 .sums{display:grid;gap:6px}
 .sums div{display:flex;justify-content:space-between;gap:12px}
 .sums .tot{font:700 22px/1.3 var(--f)}
-.sums .gst{font-size:16px;color:var(--ink2)}
 .cempty{display:grid;gap:14px;justify-items:stretch;padding-top:12px}
 .cempty p{font:700 20px/1.3 var(--f)}
 
@@ -396,6 +396,7 @@ fieldset{border:0;padding:0;min-width:0}
 .ft nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
 .ft nav a:hover{text-decoration:underline}
 .ft p{color:var(--ink2)}
+.ft a[href^="tel"]{display:inline-block;white-space:nowrap;padding:11px 0;margin:-11px 0}
 .ft .demo{font-size:16px}
 @media (min-width:900px){.ft-g{grid-template-columns:auto 1fr auto;align-items:center;gap:40px}.gtop .q+.q{margin-top:0}}
 @media (max-width:899px){.pdp-page .ft{padding-bottom:100px}}
