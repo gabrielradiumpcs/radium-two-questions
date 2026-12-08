@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gaming PCs | Radium PCs</title>
+<script>(function(){var t;try{t=localStorage.getItem('rd-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="icon" type="image/png" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/tq.css">
+</head>
+<body data-page="gaming">
+<script src="assets/data.js"></script>
+<script src="assets/tq.js"></script>
+<main class="wrap">
+  <div class="ctop"><h1>Gaming PCs</h1><p class="count" id="count" aria-live="polite"></p></div>
+  <div class="abar"><button type="button" data-open="qp"><span class="sum" id="sum">Gaming, any budget</span><span class="chg">Change</span></button></div>
+  <div class="cbody">
+    <aside class="qp" id="qp" aria-label="Your answers">
+      <button class="ib qp-x" type="button" data-close aria-label="Close">
+        <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="q">
+        <h2 class="qh" id="qa">What’s it for?</h2>
+        <div class="opts c3" role="group" aria-labelledby="qa">
+          <button class="ans" type="button" data-q="for" data-v="game" aria-pressed="true"><span class="t">Gaming</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+          <button class="ans" type="button" data-q="for" data-v="work" aria-pressed="false"><span class="t">Work and study</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+          <button class="ans" type="button" data-q="for" data-v="create" aria-pressed="false"><span class="t">Creative work<small>Video, CAD, AI</small></span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        </div>
+      </div>
+      <div class="q">
+        <h2 class="qh" id="qb">How much to spend?</h2>
+        <div class="opts c3" role="group" aria-labelledby="qb">
+          <button class="ans" type="button" data-q="budget" data-v="lt15" aria-pressed="false"><span class="t">Under $1,500</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+          <button class="ans" type="button" data-q="budget" data-v="15to25" aria-pressed="false" aria-label="$1,500 to $2,500"><span class="t">$1,500–$2,500</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+          <button class="ans" type="button" data-q="budget" data-v="25up" aria-pressed="false"><span class="t">$2,500 and up</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        </div>
+      </div>
+      <div class="q">
+        <h2 class="qh" id="qc">Your screen <span class="opt-l">(optional)</span></h2>
+        <div class="opts c3 scr" role="group" aria-labelledby="qc">
+          <button class="ans" type="button" data-q="screen" data-v="1080" aria-pressed="false"><span class="t">1080p</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+          <button class="ans" type="button" data-q="screen" data-v="1440" aria-pressed="false"><span class="t">1440p</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+          <button class="ans" type="button" data-q="screen" data-v="4k" aria-pressed="false"><span class="t">4K</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>
+        </div>
+      </div>
+      <div class="q">
+        <div class="opts"><button class="ans" type="button" data-q="ship" data-v="rts" aria-pressed="false"><span class="t">Ready to ship</span><span class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span></button></div>
+      </div>
+      <div class="qp-foot"><button class="tl" type="button" id="clear">Clear all</button><button class="btn qp-show" type="button" data-close id="show">Show PCs</button></div>
+    </aside>
+    <section class="cgrid" aria-label="Results">
+      <div class="cards grid" id="cards"></div>
+      <div class="empty" id="empty" hidden></div>
+    </section>
+  </div>
+</main>
+<script src="assets/list.js"></script>
+</body>
+</html>

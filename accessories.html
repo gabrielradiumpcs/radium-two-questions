@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accessories | Radium PCs</title>
+<script>(function(){var t;try{t=localStorage.getItem('rd-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="icon" type="image/png" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/tq.css">
+</head>
+<body data-page="gear">
+<script src="assets/data.js"></script>
+<script src="assets/tq.js"></script>
+<main class="wrap">
+  <div class="gtop">
+    <div class="q">
+      <h1 class="qh ph1" id="ga">What do you need?</h1>
+      <div class="tiles" role="group" aria-labelledby="ga" id="cats"></div>
+    </div>
+    <div class="q">
+      <h2 class="qh" id="gb">How much to spend?</h2>
+      <div class="opts row3" role="group" aria-labelledby="gb">
+        <button class="ans" type="button" data-q="budget" data-v="lt100" aria-pressed="false"><span class="t">Under $100</span></button>
+        <button class="ans" type="button" data-q="budget" data-v="100to250" aria-pressed="false" aria-label="$100 to $250"><span class="t">$100–$250</span></button>
+        <button class="ans" type="button" data-q="budget" data-v="250up" aria-pressed="false"><span class="t">$250 and up</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="rbar"><p class="count" id="count" aria-live="polite"></p><button class="tl" type="button" id="clear">Clear all</button></div>
+  <div class="cards gear" id="cards"></div>
+  <div class="empty" id="empty" hidden></div>
+</main>
+<script src="assets/gear.js"></script>
+</body>
+</html>

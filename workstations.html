@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Workstations | Radium PCs</title>
+<script>(function(){var t;try{t=localStorage.getItem('rd-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="icon" type="image/png" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/tq.css">
+</head>
+<body data-page="ws">
+<script src="assets/data.js"></script>
+<script src="assets/tq.js"></script>
+<main class="wrap">
+  <div class="wbody">
+    <div class="wq">
+      <div class="q">
+        <h1 class="qh ph1" id="wa">What work do you do?</h1>
+        <div class="tiles t2" role="group" aria-labelledby="wa" id="uses"></div>
+      </div>
+      <div class="q">
+        <h2 class="qh" id="wb">How much to spend?</h2>
+        <div class="opts row3" role="group" aria-labelledby="wb">
+          <button class="ans" type="button" data-q="budget" data-v="lt15" aria-pressed="false"><span class="t">Under $1,500</span></button>
+          <button class="ans" type="button" data-q="budget" data-v="15to25" aria-pressed="false" aria-label="$1,500 to $2,500"><span class="t">$1,500–$2,500</span></button>
+          <button class="ans" type="button" data-q="budget" data-v="25up" aria-pressed="false"><span class="t">$2,500 and up</span></button>
+        </div>
+      </div>
+    </div>
+    <section aria-label="Results">
+      <div class="rbar"><p class="count" id="count" aria-live="polite"></p><button class="tl" type="button" id="clear">Clear all</button></div>
+      <div class="cards grid" id="cards"></div>
+      <div class="empty" id="empty" hidden></div>
+    </section>
+  </div>
+</main>
+<script src="assets/ws.js"></script>
+</body>
+</html>
